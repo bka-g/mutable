@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Factory, StaveNote, TabNote } from 'vexflow';
+import { Factory, StaveNote, TabNote, TabStave } from 'vexflow';
 import { useScoreStore } from '../../stores/scoreStore';
 
 export function ScoreRenderer() {
@@ -98,26 +98,36 @@ export function ScoreRenderer() {
       }
     }
     
+    // Portée de notation musicale
     system.addStave({
       voices: [
         score.voice(staveNotes, { time: '4/4' })
       ]
     }).addClef('treble').addTimeSignature('4/4');
     
-    system.addStave({
+    // Portée de tablature avec 6 lignes
+    const tabStave = system.addStave({
       voices: [
         score.voice(tabNotes, { time: '4/4' })
-      ],
-      options: { spacingBetweenLinesPx: 12 }
-    }).addClef('tab').addTimeSignature('4/4');
+      ]
+    });
+    
+    // Créer une TabStave avec 6 lignes
+    new TabStave(tabStave.getX(), tabStave.getY(), tabStave.getWidth(), {
+      numLines: 6
+    });
+    
+    tabStave.addClef('tab').addTimeSignature('4/4');
     
     system.addConnector('singleLeft');
     system.addConnector('singleRight');
     
+    vf.draw();
+    
   }, [measures]);
 
   return (
-    <div className="bg-white p-4 rounded-lg">
+    <div className="bg-gray-800 p-4 rounded-lg">
       <div ref={containerRef} id="score-renderer-container" />
     </div>
   );
