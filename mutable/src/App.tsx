@@ -9,7 +9,7 @@ export default function App() {
       <div className="max-w-6xl mx-auto">
         <header className="mb-6">
           <h1 className="text-3xl font-bold text-white mb-2">
-            Éditeur de Tablature 🎸
+            Éditeur de Tablature
           </h1>
           <p className="text-gray-400">Phase 1 : Ajout de notes et affichage</p>
         </header>
