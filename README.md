@@ -1,15 +1,15 @@
-# Mutable — Éditeur de Tablature
+# Mutable - Éditeur de Tablature
 
 Éditeur de tablature de guitare en temps réel, construit avec React, TypeScript et VexFlow.
 
 ## Stack
 
 - **React 19** + **TypeScript**
-- **Vite 7** — bundler
-- **VexFlow 5** — rendu de partitions et tablatures
-- **Zustand 5** — gestion d'état
-- **Tone.js** — audio (à venir)
-- **Tailwind CSS 4** — styles
+- **Vite 7** - bundler
+- **VexFlow 5** - rendu de partitions et tablatures
+- **Zustand 5** - gestion d'état
+- **Tone.js** - audio (à venir)
+- **Tailwind CSS 4** - styles
 
 ## Structure du projet
 
